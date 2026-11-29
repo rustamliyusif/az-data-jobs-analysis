@@ -1,3 +1,4 @@
+import itertools
 import json
 import re
 import sys
@@ -138,13 +139,20 @@ def deduplicate(data: pd.DataFrame) -> pd.DataFrame:
     return unique.assign(sources=unique["dup_key"].map(sources))
 
 
+CHART_IDS = itertools.count()
+
+
+def show(fig) -> None:
+    st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False}, key=f"chart_{next(CHART_IDS)}")
+
+
 def style(fig, height: int) -> None:
     fig.update_layout(height=height, margin=dict(l=0, r=48, t=8, b=0), showlegend=False,
                       font=dict(family="Onest, sans-serif", color=C["ink"], size=13),
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                       xaxis=dict(visible=False),
                       yaxis=dict(title=None, tickfont=dict(size=13), automargin=True, showticklabels=True, ticksuffix="  "))
-    st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
+    show(fig)
 
 
 def skill_bars(share: pd.Series, mine: list[str], suffix: str = "%") -> None:
@@ -307,7 +315,7 @@ with tab_skills:
                           paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                           xaxis=dict(title=None, side="top", automargin=True),
                           yaxis=dict(title=None, automargin=True, ticksuffix="  "))
-        st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
+        show(fig)
 
 with tab_search:
     q1, q2, q3 = st.columns([3, 2, 1], vertical_alignment="bottom")
@@ -452,7 +460,7 @@ with tab_trend:
         fig.update_layout(height=320, margin=dict(l=0, r=0, t=8, b=0), font=dict(family="Onest, sans-serif", color=C["ink"]),
                           paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                           xaxis=dict(title=None, tickformat="%d.%m"), yaxis=dict(title=None, gridcolor=C["surface"]))
-        st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
+        show(fig)
 
 st.divider()
 st.html(f"""
