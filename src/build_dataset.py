@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -35,9 +36,36 @@ def relabel(history: pd.DataFrame) -> pd.DataFrame:
     return history
 
 
+def quality_report(history: pd.DataFrame, summary: dict, previous: dict) -> None:
+    active = history[history.apply(lambda r: summary.get(r["source"], {}).get("date") == r["last_seen"], axis=1)]
+    other = active.loc[active["role_family"] == "Other IT", "title"].tolist()
+    warnings = []
+    for source, stats in summary.items():
+        if not isinstance(stats, dict):
+            continue
+        before = (previous.get(source) or {}).get("active_listings")
+        if stats["active_listings"] == 0:
+            warnings.append(f"{source}: no active listings found")
+        elif before and stats["active_listings"] < before * 0.5:
+            warnings.append(f"{source}: active listings dropped from {before} to {stats['active_listings']}")
+    report = {"active_it": int(active["dup_key"].nunique()), "other_it_titles": other, "warnings": warnings,
+              "salary_share": round(float(active["salary_from"].notna().mean()), 3) if len(active) else 0}
+    (PROCESSED / "quality.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
+    lines = [f"### Data quality", f"- Active IT vacancies (unique): {report['active_it']}",
+             f"- With salary: {report['salary_share']:.0%}", f"- Unclassified ('Other IT'): {len(other)}"]
+    lines += [f"  - {t}" for t in other[:20]]
+    lines += [f"- ⚠️ {w}" for w in warnings] or ["- No warnings"]
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as handle:
+            handle.write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
 def main() -> None:
     history = pd.read_csv(HISTORY_PATH, dtype={"first_seen": str, "last_seen": str}) if HISTORY_PATH.exists() else pd.DataFrame()
     seen = pd.read_csv(SEEN_PATH, dtype=str) if SEEN_PATH.exists() else pd.DataFrame(columns=["source", "id", "first_seen"])
+    summary_path = PROCESSED / "summary.json"
+    previous = json.loads(summary_path.read_text()) if summary_path.exists() else {}
     summary = {}
 
     for source in SOURCES:
@@ -71,8 +99,9 @@ def main() -> None:
     for source, stats in summary.items():
         stats["it_active"] = int(((history["source"] == source) & (history["last_seen"] == stats["date"])).sum())
     summary["history_total"] = len(history)
-    (PROCESSED / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False))
     print(summary)
+    quality_report(history, summary, previous)
 
 
 if __name__ == "__main__":

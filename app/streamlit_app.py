@@ -22,6 +22,30 @@ JUNIOR_TITLE = r"junior|trainee|intern|təcrübəçi|təcrübə proqram|kiçik (
 TELEGRAM = "https://t.me/az_it_jobs"
 GITHUB = "https://github.com/rustamliyusif/az-data-jobs-analysis"
 MATCH_SHARE = 0.5
+LEARN = {
+    "SQL": "https://www.w3schools.com/sql/", "Python": "https://docs.python.org/3/tutorial/",
+    "Excel": "https://support.microsoft.com/en-us/excel", "Power BI": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi",
+    "Tableau": "https://www.tableau.com/learn/training", "R": "https://r4ds.hadley.nz/", "Java": "https://dev.java/learn/",
+    "C# / .NET": "https://learn.microsoft.com/en-us/dotnet/csharp/", "PHP": "https://www.php.net/manual/en/getting-started.php",
+    "JavaScript": "https://javascript.info/", "TypeScript": "https://www.typescriptlang.org/docs/", "React": "https://react.dev/learn",
+    "Angular": "https://angular.dev/tutorials", "Vue": "https://vuejs.org/guide/introduction.html", "Node.js": "https://nodejs.org/en/learn",
+    "Go": "https://go.dev/tour/", "Kotlin": "https://kotlinlang.org/docs/getting-started.html",
+    "Swift": "https://www.swift.org/getting-started/", "Flutter": "https://docs.flutter.dev/get-started",
+    "Django / FastAPI": "https://docs.djangoproject.com/en/stable/intro/", "Spring": "https://spring.io/guides",
+    "HTML / CSS": "https://developer.mozilla.org/en-US/docs/Web/HTML", "PostgreSQL": "https://www.postgresql.org/docs/current/tutorial.html",
+    "MS SQL Server": "https://learn.microsoft.com/en-us/sql/sql-server/", "MongoDB / NoSQL": "https://learn.mongodb.com/",
+    "Docker": "https://docs.docker.com/get-started/", "Kubernetes": "https://kubernetes.io/docs/tutorials/",
+    "CI/CD": "https://docs.github.com/en/actions", "AWS": "https://aws.amazon.com/training/",
+    "Azure": "https://learn.microsoft.com/en-us/training/azure/", "Linux": "https://linuxjourney.com/",
+    "Networking": "https://www.netacad.com/", "Cybersecurity": "https://tryhackme.com/", "Git": "https://git-scm.com/book/en/v2",
+    "REST API": "https://restfulapi.net/", "Microservices": "https://microservices.io/",
+    "Selenium / Test automation": "https://www.selenium.dev/documentation/", "Figma": "https://help.figma.com/",
+    "Statistics": "https://www.khanacademy.org/math/statistics-probability",
+    "Machine learning": "https://developers.google.com/machine-learning/crash-course", "LLM / GenAI": "https://huggingface.co/learn",
+    "SAP / ERP": "https://learning.sap.com/", "BPMN / UML": "https://www.bpmn.org/",
+    "Jira / Confluence": "https://www.atlassian.com/software/jira/guides", "Agile / Scrum": "https://scrumguides.org/",
+    "English": "https://learnenglish.britishcouncil.org/",
+}
 
 PALETTE = {
     "light": {"ink": "#14232B", "muted": "#5B6B72", "caspian": "#0E6E74", "nar": "#C2304A",
@@ -175,16 +199,27 @@ bot_link = f'<a href="https://t.me/{bot_username}" target="_blank">@{bot_usernam
 latest = df["last_seen"].max()
 active = deduplicate(df[df["last_seen"] == df.groupby("source")["last_seen"].transform("max")])
 
+params = st.query_params
+
+
+def from_url(key: str, options: list[str]) -> list[str]:
+    return [v for v in params.get(key, "").split(",") if v in options]
+
+
 with st.sidebar:
     st.subheader("Filtrlər")
     only_active = st.toggle("Yalnız aktiv vakansiyalar", value=True)
-    sources = st.multiselect("Mənbə", sorted(df["source"].unique()), placeholder="Hamısı",
+    source_options = sorted(df["source"].unique())
+    sources = st.multiselect("Mənbə", source_options, default=from_url("menbe", source_options), placeholder="Hamısı",
                              format_func=lambda s: SOURCE_NAMES.get(s, s))
-    formats = st.multiselect("İş formatı", ["Ofis", "Hibrid", "Remote"], placeholder="Hamısı")
+    formats = st.multiselect("İş formatı", ["Ofis", "Hibrid", "Remote"], default=from_url("format", ["Ofis", "Hibrid", "Remote"]),
+                             placeholder="Hamısı")
     no_russian = st.toggle("Rus dili tələb olunmayanlar")
     no_english = st.toggle("İngilis dili tələb olunmayanlar")
-    families = st.multiselect("Rol", sorted(df["role_family"].dropna().unique()), placeholder="Hamısı")
-    levels = st.multiselect("Səviyyə", [s for s in SENIORITY_ORDER if s in set(df["seniority"])], placeholder="Hamısı")
+    family_options = sorted(df["role_family"].dropna().unique())
+    families = st.multiselect("Rol", family_options, default=from_url("rol", family_options), placeholder="Hamısı")
+    level_options = [s for s in SENIORITY_ORDER if s in set(df["seniority"])]
+    levels = st.multiselect("Səviyyə", level_options, default=from_url("seviyye", level_options), placeholder="Hamısı")
 
 view = active if only_active else deduplicate(df)
 if formats:
@@ -216,8 +251,12 @@ demand = (view[TECH_COLUMNS].mean() * 100).sort_values(ascending=False)
 market_demand = (active[TECH_COLUMNS].mean() * 100).sort_values(ascending=False)
 pickable = market_demand[market_demand > 0].head(24).index.tolist() + LANGUAGES
 st.html('<h3 class="ask">Nə bilirsən?</h3>')
-mine = st.pills("Nə bilirsən?", pickable, label_visibility="collapsed", selection_mode="multi", default=[s for s in ["SQL", "Python", "English"] if s in pickable], key="mine")
+url_skills = from_url("bacariq", pickable)
+mine = st.pills("Nə bilirsən?", pickable, label_visibility="collapsed", selection_mode="multi",
+                default=url_skills or [s for s in ["SQL", "Python", "English"] if s in pickable], key="mine")
 mine = list(mine or [])
+shared = {"rol": families, "seviyye": levels, "menbe": sources, "format": formats, "bacariq": mine}
+st.query_params.from_dict({k: ",".join(v) for k, v in shared.items() if v})
 
 ready = int((coverage(view, mine) >= MATCH_SHARE).sum())
 skill, gain = best_next(view, mine)
@@ -238,7 +277,7 @@ st.html(f"""
 <div class="facts">
   <div><b>{top_skill}</b>ən çox istənən bacarıqdır: hər 100 vakansiyadan {demand.iloc[0]:.0f}-ində yazılıb.</div>
   <div><b>{recent} yeni elan</b>son 7 gündə dərc olunub.</div>
-  <div><b>{len(juniors)} junior vakansiya</b>təcrübəsi az olanlar üçündür, {internships}-i təcrübə proqramıdır.</div>
+  <div><b>{len(juniors)} junior vakansiya</b>təcrübəsi az olanlar üçündür{f", {internships}-i təcrübə proqramıdır" if internships else ""}.</div>
 </div>
 """)
 
@@ -323,6 +362,10 @@ with tab_learn:
             st.success("Bu rol üçün tələb olunan bütün bacarıqları seçmisən.")
         else:
             skill_bars(missing.head(10), [])
+            links = [(skill, LEARN[skill]) for skill in missing.head(10).index if skill in LEARN]
+            if links:
+                st.markdown("**Haradan öyrənim?** Pulsuz rəsmi resurslar:")
+                st.markdown("\n".join(f"- [{skill}]({url})" for skill, url in links))
     with right:
         matches = pool.assign(
             uyğunluq=coverage(pool, mine).mul(100).round(0),
@@ -369,6 +412,25 @@ with tab_salary:
             vacancy_table(paid.sort_values("salary_mid", ascending=False))
 
 with tab_market:
+    companies_ranked = view["company"].value_counts()
+    company = st.selectbox("Şirkət profili", ["Bütün şirkətlər"] + companies_ranked.index.tolist(),
+                           format_func=lambda c: c if c == "Bütün şirkətlər" else f"{c} ({companies_ranked[c]} vakansiya)")
+    if company != "Bütün şirkətlər":
+        jobs = view[view["company"] == company]
+        k1, k2, k3 = st.columns(3)
+        k1.metric("Aktiv vakansiya", len(jobs))
+        k2.metric("Rollar", jobs["role_family"].nunique())
+        k3.metric("Maaşı açıqlayır", f"{jobs['salary_mid'].notna().mean() * 100:.0f}%")
+        left, right = st.columns([1, 2], gap="large")
+        with left:
+            share = jobs[TECH_COLUMNS].mean() * 100
+            share = share[share > 0].sort_values(ascending=False).head(10)
+            if not share.empty:
+                st.markdown(f"**{company} nə istəyir?**")
+                skill_bars(share, mine)
+        with right:
+            vacancy_table(jobs.sort_values("posted", ascending=False))
+        st.divider()
     left, right = st.columns(2, gap="large")
     with left:
         st.markdown("**Ən çox işə götürən şirkətlər**")

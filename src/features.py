@@ -18,6 +18,7 @@ IT_ROLE_PATTERN = (
 IT_CATEGORY_PATTERN = (r"Texnologiya|Veb[ -]dizayn|UI/UX|İnformasiya texnologiyaları|Proqramlaşdırma|Sistem idarəetməsi"
                        r"|\bİT mütəxəssisi|\bİT layihələrin|Məlumat bazasının|Texniki avadanlıq|Proqram təminatı"
                        r"|IT Helpdesk|1C inzibatçısı|Məlumat analitikası|application developer|Kibertəhlükəsizlik")
+CYRILLIC_IT = r"программист|разработчик|аналитик данных|системн\w* администратор|тестировщик|\b1с\b|devops|информационн\w* технолог"
 EXCLUDE_PATTERN = (r"^satış|kredit|lombard|marketinq|marketing|smm|sürücü|anbar|mühasib|hüquq|\bmep\b|qa/qc|usta|kassir|tikinti|smeta|hovuz|havalandırma|mexanik|lokomotiv|avtoelektrik|konsolidasiya"
                    r"|mobiloqraf|mobilqraf|reels|videoqraf|video creator|сотрудник бара|laborator|investisiya|financial"
                    r"|maliyyə və kommersiya|mağaza|stomatoloq|stomatoloji|korporativ satış|ofis inzibatçı|qeydiyyat üzrə")
@@ -65,38 +66,38 @@ SKILLS = {
     "Figma": r"\bfigma\b",
     "ETL": r"\betl\b|\bssis\b",
     "Data warehouse": r"\bdwh\b|data warehouse",
-    "Statistics": r"statisti",
-    "Machine learning": r"machine learning|maşın öyrənmə|\bML\b",
+    "Statistics": r"statisti|статисти",
+    "Machine learning": r"[Mm]achine [Ll]earning|[Mm]aşın öyrənmə|машинн\w* обучени|\bML\b",
     "LLM / GenAI": r"\bllm|genai|generativ",
     "1C": r"\b1c\b|1с",
     "SAP / ERP": r"\bsap\b|\berp\b|odoo",
     "BPMN / UML": r"\bbpmn\b|\buml\b",
     "Jira / Confluence": r"\bjira\b|confluence",
     "Agile / Scrum": r"\bagile\b|\bscrum\b|kanban",
-    "English": r"ingilis|english",
-    "Russian": r"\brus dili|\brus\b|russian",
+    "English": r"ingilis|english|английск",
+    "Russian": r"\brus dili|\brus\b|russian|русск",
 }
 
 CASE_SENSITIVE = {"R", "Go", "Machine learning"}
 
 ROLE_FAMILIES = [
     ("Cybersecurity", r"\bit risk|\bİT risk|təhlükəsizlik|kiber|cyber|informasiya təhlükəsizliyi|information security|\bsoc\b|pentest|security"),
-    ("QA / Testing", r"\btest |\bqa\b|\bsdet\b|tester|test mühəndisi|testləşdirmə|quality assurance"),
-    ("DevOps / Cloud", r"devops|\bsre\b|cloud|bulud|platform engineer|infrastructure engineer"),
+    ("QA / Testing", r"тестировщик|\btest |\bqa\b|\bsdet\b|tester|test mühəndisi|testləşdirmə|quality assurance"),
+    ("DevOps / Cloud", r"arxitektor|architect|архитектор|devops|\bsre\b|cloud|bulud|platform engineer|infrastructure engineer"),
     ("Data Engineering / Governance", r"data engineer|data mühəndis|data arxitekt|data architect|idarəçiliyi|data risk|\betl\b|dwh"),
     ("Data Science / AI", r"data elmi|data science|scientist|\bai\b|\baİ\b|machine learning|süni intellekt|\bmodel"),
     ("Business Analyst", r"biznes analitik|business analyst|biznes analitika|sistem analitik|system analyst"),
     ("Reporting / Financial Analyst", r"hesabat|reporting|investment|büdcə"),
-    ("Data Analyst", r"data mütəxəssis|data analitik|data analyst|data analitika|məlumat bazası|analitik|analyst"),
+    ("Data Analyst", r"аналитик|data mütəxəssis|data analitik|data analyst|data analitika|məlumat bazası|analitik|analyst"),
     ("ERP / 1C / CRM", r"\b1c\b|\b1с|\bsap\b|\berp\b|\bcrm\b|odoo|bitrix"),
     ("Mobile Developer", r"\bmobil.*(developer|proqramçı|tərtibatçı)|android|\bios\b|flutter|kotlin|swift"),
     ("Frontend Developer", r"frontend|front-end|react|angular|\bvue"),
     ("Full-stack Developer", r"full[\s-]?stack"),
     ("Backend Developer", r"backend|back-end|\.net|\bjava\b|python|\bphp\b|golang|\bnode"),
-    ("Software Developer", r"developer|proqramçı|proqramist|proqramlaşdır|tərtibatçı|software|programmer|proqram təminatı"),
+    ("Software Developer", r"программист|разработчик|developer|proqramçı|proqramist|proqramlaşdır|tərtibatçı|software|programmer|proqram təminatı"),
     ("UI/UX Design", r"ui/ux|\bux\b|\bui\b|product designer|web dizayner|veb dizayner"),
-    ("System / Network Admin", r"database administrator|\bdba\b|sistemlərinin idarə|voip|asterisk|infrastruktur|sistem inzibatçı|sistem idarə|sistem administrator|system administrator|şəbəkə|network|sistem mühəndisi|system engineer"),
-    ("IT Support / Hardware", r"texnik|zəif axın|cctv|avadanlıq|компьют|ремонт|texniki dəstək|help ?desk|technical support|service desk|elektronika|\bit support|\bit mütəxəssis|\bit üzrə|\bit coordinator|informasiya texnologiyaları üzrə|\bit specialist"),
+    ("System / Network Admin", r"системн\w* администратор|сетев|informasiya sistemləri|database administrator|\bdba\b|sistemlərinin idarə|voip|asterisk|infrastruktur|sistem inzibatçı|sistem idarə|sistem administrator|system administrator|şəbəkə|network|sistem mühəndisi|system engineer"),
+    ("IT Support / Hardware", r"pos terminal|kassa|поддержк|texnik|zəif axın|cctv|avadanlıq|компьют|ремонт|texniki dəstək|help ?desk|technical support|service desk|elektronika|\bit support|\bit mütəxəssis|\bit üzrə|\bit coordinator|informasiya texnologiyaları üzrə|\bit specialist"),
     ("Product / Project", r"product owner|product manager|məhsul meneceri|məhsul sahibi|scrum master|delivery manager|layihə|project"),
 ]
 
@@ -111,7 +112,8 @@ SENIORITY = [
 def is_it_role(title: str, category: str = "") -> bool:
     if re.search(EXCLUDE_PATTERN, title, re.I):
         return False
-    return bool(re.search(IT_CATEGORY_PATTERN, category or "", re.I)) or bool(re.search(IT_ROLE_PATTERN, title, re.I))
+    return (bool(re.search(IT_CATEGORY_PATTERN, category or "", re.I)) or bool(re.search(IT_ROLE_PATTERN, title, re.I))
+            or bool(re.search(CYRILLIC_IT, title, re.I)))
 
 
 def first_match(text: str, rules: list[tuple[str, str]], default: str = "Other IT") -> str:
