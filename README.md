@@ -6,7 +6,7 @@ I scraped and analyzed **data & analytics vacancies in Azerbaijan** to answer a 
 **Tools:** Python · requests · BeautifulSoup · regex-based text extraction (Azerbaijani + English) · pandas · matplotlib · Jupyter  
 **Data:** [hellojob.az](https://www.hellojob.az), snapshot of **23 Nov 2026**. 171 vacancy pages matched data-related searches; **35 are data & analytics roles**.
 
-**Live dashboard:** [az-data-jobs.streamlit.app](https://az-data-jobs.streamlit.app) · covers the whole IT job market (developers, DevOps, QA, security, data, design, ERP) and refreshes daily via GitHub Actions. The analysis below is the original data-analyst study from the 23 Nov 2026 snapshot.
+**Live site:** [az-it-jobs.vercel.app](https://az-it-jobs.vercel.app) · covers the whole IT job market (developers, DevOps, QA, security, data, design, ERP) and refreshes daily via GitHub Actions. The analysis below is the original data-analyst study from the 23 Nov 2026 snapshot.
 
 ---
 
@@ -59,11 +59,13 @@ src/boss_scraper.py   boss.az: read the IT, web-design and UI/UX category pages 
 src/busy_scraper.py   busy.az: read the live-vacancies sitemap → download only new vacancies → parse JSON-LD (salary included)
 src/features.py       filter IT roles by title → 18 role families, seniority, min. experience, 50+ skill flags
 src/build_dataset.py  new vacancies → features; active ids → last_seen; writes vacancies_history.csv and seen_ids.csv
-app/streamlit_app.py  dashboard: skills, vacancy search, junior roles, what-to-learn analysis, salaries, employers, trend
+src/build_site.py     static site: dashboard (web/app.js) plus SEO pages per role, skill and company, sitemap; deployed to Vercel
+app/streamlit_app.py  original Streamlit dashboard
 src/notify_telegram.py  posts each day's new IT vacancies to a Telegram channel
 src/bot.py            Telegram bot: personal daily alerts by skill (/skills) and an anonymous salary survey (/maas);
                       subscriber data is encrypted (data/bot_state.enc), only groups with 5+ answers are published
 .github/workflows/scrape.yml   daily scrape + dataset update, commits changes back to the repo
+.github/workflows/site.yml     builds the static site and publishes it to the `site` branch (Vercel)
 notebooks/analysis.ipynb   charts and conclusions
 ```
 
@@ -80,7 +82,7 @@ python src/boss_scraper.py       # boss.az IT categories
 python src/busy_scraper.py       # busy.az, new vacancies only
 python src/build_dataset.py      # updates data/processed/vacancies_history.csv
 jupyter notebook notebooks/analysis.ipynb
-streamlit run app/streamlit_app.py
+python src/build_site.py         # static site into site/
 ```
 
 Only the processed, feature-level dataset is committed. Full vacancy texts stay local (`data/raw/` is git-ignored)
