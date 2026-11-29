@@ -1,0 +1,54 @@
+name: Build site
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Daily scrape"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas
+      - run: python src/build_site.py
+      - name: Publish to site branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/out
+          if git ls-remote --exit-code --heads origin site >/dev/null; then
+            git clone --depth 1 --branch site "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/out
+          else
+            git -C /tmp/out init -b site
+            git -C /tmp/out remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+          find /tmp/out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r site/. /tmp/out/
+          cd /tmp/out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Site update $(date -u +%F)"
+            git push origin site
+          fi
