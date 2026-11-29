@@ -44,6 +44,20 @@ def new_vacancies() -> tuple[str, pd.DataFrame]:
     return max(dates.values()), new.sort_values(["role_family", "title"])
 
 
+def active_count() -> int:
+    summary = json.loads(SUMMARY_PATH.read_text())
+    dates = {source: stats["date"] for source, stats in summary.items() if isinstance(stats, dict)}
+    history = pd.read_csv(HISTORY_PATH, dtype={"first_seen": str, "last_seen": str})
+    active = history[history.apply(lambda r: dates.get(r["source"]) == r["last_seen"], axis=1)]
+    return active["dup_key"].nunique() if "dup_key" in active else len(active)
+
+
+def quiet_message(date: str) -> str:
+    day = pd.Timestamp(date).strftime("%d.%m.%Y")
+    return (f"📭 <b>{day}</b>: bu gün yeni IT vakansiyası dərc olunmayıb.\n"
+            f"Hazırda {active_count()} aktiv vakansiya var: {DASHBOARD}")
+
+
 def build_messages(date: str, rows: pd.DataFrame) -> list[str]:
     day = pd.Timestamp(date).strftime("%d.%m.%Y")
     header = f"🆕 <b>Yeni IT vakansiyaları — {day}</b> ({len(rows)})\n"
@@ -95,9 +109,10 @@ def main() -> None:
 
     date, rows = new_vacancies()
     if rows.empty:
-        print("No new vacancies today")
-        return
-    messages = build_messages(date, rows)
+        print("No new vacancies today, sending a short note")
+        messages = [quiet_message(date)]
+    else:
+        messages = build_messages(date, rows)
     if args.dry_run:
         print("\n\n=====\n\n".join(messages))
         return
