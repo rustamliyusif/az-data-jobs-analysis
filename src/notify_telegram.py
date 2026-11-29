@@ -10,7 +10,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 HISTORY_PATH = ROOT / "data" / "processed" / "vacancies_history.csv"
 SUMMARY_PATH = ROOT / "data" / "processed" / "summary.json"
-DASHBOARD = "https://az-data-jobs.streamlit.app"
+DASHBOARD = "https://az-it-jobs.vercel.app"
 MAX_ITEMS = 40
 CHUNK = 3800
 
