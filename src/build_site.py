@@ -108,6 +108,7 @@ def head(title: str, description: str, path: str, prefix: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="z5-ExBoxAuxN8w03V4BvuiF9MHqHP4PD5So86M8ZfN0">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{SITE_URL}{path}">
