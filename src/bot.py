@@ -3,6 +3,7 @@ import json
 import os
 import re
 import statistics
+import time
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -60,8 +61,15 @@ class Bot:
         self.base = f"https://api.telegram.org/bot{token}"
 
     def call(self, method: str, **params) -> dict:
-        response = requests.post(f"{self.base}/{method}", data=params, timeout=30)
-        payload = response.json()
+        for attempt in range(4):
+            try:
+                response = requests.post(f"{self.base}/{method}", data=params, timeout=30)
+                payload = response.json()
+                break
+            except (requests.ConnectionError, requests.Timeout, ValueError):
+                if attempt == 3:
+                    raise
+                time.sleep(2 ** attempt * 3)
         if not payload.get("ok"):
             raise RuntimeError(f"{method} failed: {payload.get('description')}")
         return payload["result"]
