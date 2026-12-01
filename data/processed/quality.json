@@ -1,11 +1,14 @@
 {
-  "active_it": 155,
+  "active_it": 178,
   "other_it_titles": [
     "İT təlimçi",
     "Mühəndislik və texnoloji platformalar ekspert mərkəzi - Funksional lider",
     "İT təlimçi",
-    "VR operator"
+    "VR operator",
+    "Dizayner (Xanımlar)",
+    "Специалист по отчётности",
+    "Специалист по НСИ (Data Specialist)"
   ],
   "warnings": [],
-  "salary_share": 0.2
+  "salary_share": 0.223
 }

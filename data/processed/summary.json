@@ -1,21 +1,21 @@
 {
   "hellojob": {
-    "date": "2026-11-30",
-    "active_listings": 606,
-    "downloaded": 11,
-    "it_active": 88
+    "date": "2026-12-01",
+    "active_listings": 600,
+    "downloaded": 37,
+    "it_active": 92
   },
   "boss": {
-    "date": "2026-11-30",
-    "active_listings": 15,
-    "downloaded": 15,
-    "it_active": 13
+    "date": "2026-12-01",
+    "active_listings": 21,
+    "downloaded": 21,
+    "it_active": 19
   },
   "busy": {
-    "date": "2026-11-30",
-    "active_listings": 1352,
-    "downloaded": 0,
-    "it_active": 64
+    "date": "2026-12-01",
+    "active_listings": 1450,
+    "downloaded": 99,
+    "it_active": 77
   },
-  "history_total": 194
+  "history_total": 220
 }
