@@ -1,5 +1,5 @@
 {
-  "active_it": 183,
+  "active_it": 193,
   "other_it_titles": [
     "İT təlimçi",
     "Mühəndislik və texnoloji platformalar ekspert mərkəzi - Funksional lider",
@@ -10,8 +10,11 @@
     "Təmir və xidmət bölməsinin eksperti",
     "Kateqoriya üzrə menecer (İT sahəsi üzrə)",
     "Avtomatlaşdırılmış əməliyyat sisteminin dəstəklənməsi üzrə mütəxəssis",
-    "Mehsul sahibi – Cards Squad"
+    "Mehsul sahibi – Cards Squad",
+    "Sənaye Proseslərinin Rəqəmsallaşdırılması üzrə Mütəxəssis",
+    "İT Administrator",
+    "Məlumatların keyfiyyətinin təmin edilməsi üzrə mütəxəssis (Data Steward)"
   ],
   "warnings": [],
-  "salary_share": 0.215
+  "salary_share": 0.22
 }
