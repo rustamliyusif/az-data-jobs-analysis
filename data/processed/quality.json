@@ -1,8 +1,7 @@
 {
-  "active_it": 193,
+  "active_it": 185,
   "other_it_titles": [
     "İT təlimçi",
-    "Mühəndislik və texnoloji platformalar ekspert mərkəzi - Funksional lider",
     "Dizayner (Xanımlar)",
     "Специалист по отчётности",
     "Специалист по НСИ (Data Specialist)",
@@ -16,5 +15,5 @@
     "Məlumatların keyfiyyətinin təmin edilməsi üzrə mütəxəssis (Data Steward)"
   ],
   "warnings": [],
-  "salary_share": 0.22
+  "salary_share": 0.219
 }
