@@ -1,7 +1,6 @@
 {
-  "active_it": 185,
+  "active_it": 178,
   "other_it_titles": [
-    "İT təlimçi",
     "Dizayner (Xanımlar)",
     "Специалист по отчётности",
     "Специалист по НСИ (Data Specialist)",
@@ -15,5 +14,5 @@
     "Məlumatların keyfiyyətinin təmin edilməsi üzrə mütəxəssis (Data Steward)"
   ],
   "warnings": [],
-  "salary_share": 0.219
+  "salary_share": 0.217
 }
