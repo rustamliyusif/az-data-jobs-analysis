@@ -1,5 +1,5 @@
 {
-  "active_it": 191,
+  "active_it": 193,
   "other_it_titles": [
     "Dizayner (Xanımlar)",
     "Специалист по отчётности",
@@ -13,8 +13,9 @@
     "İT Administrator",
     "Məlumatların keyfiyyətinin təmin edilməsi üzrə mütəxəssis (Data Steward)",
     "Hava Limanlarının İdarəolunması Baş İdarəsi / Keyfiyyətə nəzarət üzrə mütəxəssis",
-    "Tech Lead - Future Lab"
+    "Tech Lead - Future Lab",
+    "Penetration Testing Specialist"
   ],
   "warnings": [],
-  "salary_share": 0.224
+  "salary_share": 0.222
 }
