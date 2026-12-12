@@ -1,7 +1,6 @@
 {
   "active_it": 193,
   "other_it_titles": [
-    "Dizayner (Xanımlar)",
     "Специалист по отчётности",
     "Специалист по НСИ (Data Specialist)",
     "Optimizasiya şöbəsinin aparıcı eksperti",
@@ -14,8 +13,9 @@
     "Məlumatların keyfiyyətinin təmin edilməsi üzrə mütəxəssis (Data Steward)",
     "Hava Limanlarının İdarəolunması Baş İdarəsi / Keyfiyyətə nəzarət üzrə mütəxəssis",
     "Tech Lead - Future Lab",
-    "Penetration Testing Specialist"
+    "Penetration Testing Specialist",
+    "Dizayner"
   ],
   "warnings": [],
-  "salary_share": 0.222
+  "salary_share": 0.227
 }
