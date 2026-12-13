@@ -1,5 +1,5 @@
 {
-  "active_it": 193,
+  "active_it": 183,
   "other_it_titles": [
     "Специалист по отчётности",
     "Специалист по НСИ (Data Specialist)",
@@ -13,9 +13,8 @@
     "Məlumatların keyfiyyətinin təmin edilməsi üzrə mütəxəssis (Data Steward)",
     "Hava Limanlarının İdarəolunması Baş İdarəsi / Keyfiyyətə nəzarət üzrə mütəxəssis",
     "Tech Lead - Future Lab",
-    "Penetration Testing Specialist",
-    "Dizayner"
+    "Penetration Testing Specialist"
   ],
   "warnings": [],
-  "salary_share": 0.227
+  "salary_share": 0.167
 }
