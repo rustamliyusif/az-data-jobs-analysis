@@ -1,15 +1,15 @@
 {
   "hellojob": {
-    "date": "2026-12-13",
-    "active_listings": 676,
-    "downloaded": 5,
-    "it_active": 100
+    "date": "2026-12-14",
+    "active_listings": 644,
+    "downloaded": 2,
+    "it_active": 93
   },
   "busy": {
-    "date": "2026-12-13",
-    "active_listings": 1360,
-    "downloaded": 7,
-    "it_active": 86
+    "date": "2026-12-14",
+    "active_listings": 1354,
+    "downloaded": 2,
+    "it_active": 85
   },
   "history_total": 290
 }
