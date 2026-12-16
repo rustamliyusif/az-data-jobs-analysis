@@ -1,10 +1,9 @@
 {
-  "active_it": 186,
+  "active_it": 196,
   "other_it_titles": [
     "Специалист по отчётности",
     "Специалист по НСИ (Data Specialist)",
     "Optimizasiya şöbəsinin aparıcı eksperti",
-    "Təmir və xidmət bölməsinin eksperti",
     "Kateqoriya üzrə menecer (İT sahəsi üzrə)",
     "Avtomatlaşdırılmış əməliyyat sisteminin dəstəklənməsi üzrə mütəxəssis",
     "Mehsul sahibi – Cards Squad",
@@ -14,8 +13,10 @@
     "Hava Limanlarının İdarəolunması Baş İdarəsi / Keyfiyyətə nəzarət üzrə mütəxəssis",
     "Tech Lead - Future Lab",
     "Penetration Testing Specialist",
-    "Elektrovoz maşinist köməkçisi (Bakı)"
+    "Elektrovoz maşinist köməkçisi (Bakı)",
+    "Məlumat Meneceri",
+    "Rəqəmsal Mühəndislik departamentinin Keyfiyyətin Təminatı Ekspert Mərkəzinin Mütəxəssisi"
   ],
   "warnings": [],
-  "salary_share": 0.159
+  "salary_share": 0.156
 }
