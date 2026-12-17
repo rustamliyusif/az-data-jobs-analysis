@@ -1,9 +1,8 @@
 {
-  "active_it": 196,
+  "active_it": 203,
   "other_it_titles": [
     "Специалист по отчётности",
     "Специалист по НСИ (Data Specialist)",
-    "Optimizasiya şöbəsinin aparıcı eksperti",
     "Kateqoriya üzrə menecer (İT sahəsi üzrə)",
     "Avtomatlaşdırılmış əməliyyat sisteminin dəstəklənməsi üzrə mütəxəssis",
     "Mehsul sahibi – Cards Squad",
@@ -15,8 +14,13 @@
     "Penetration Testing Specialist",
     "Elektrovoz maşinist köməkçisi (Bakı)",
     "Məlumat Meneceri",
-    "Rəqəmsal Mühəndislik departamentinin Keyfiyyətin Təminatı Ekspert Mərkəzinin Mütəxəssisi"
+    "Rəqəmsal Mühəndislik departamentinin Keyfiyyətin Təminatı Ekspert Mərkəzinin Mütəxəssisi",
+    "Mobil Cihazların Servis Xidmətləri üzrə Nəzarətçi",
+    "Civil Quality Engineer",
+    "Data təhlili şöbəsinin müdiri",
+    "IT Auditor / Leading IT Auditor",
+    "Keyfiyyətin Təminatı Ekspert Mərkəzinin Baş Mütəxəssisi"
   ],
   "warnings": [],
-  "salary_share": 0.156
+  "salary_share": 0.17
 }
