@@ -2265,9 +2265,11 @@ busy,busy-214210,2026-12-18
 busy,busy-214216,2026-12-18
 busy,busy-214219,2026-12-18
 busy,busy-214222,2026-12-18
+busy,busy-214243,2026-12-23
 busy,busy-214252,2026-12-22
 busy,busy-214255,2026-12-22
 busy,busy-214258,2026-12-22
+busy,busy-214273,2026-12-23
 busy,busy-214276,2026-12-22
 busy,busy-214282,2026-12-22
 busy,busy-214288,2026-12-22
@@ -2277,6 +2279,7 @@ busy,busy-214303,2026-12-19
 busy,busy-214306,2026-12-19
 busy,busy-214315,2026-12-22
 busy,busy-214321,2026-12-22
+busy,busy-214324,2026-12-23
 busy,busy-214336,2026-12-22
 busy,busy-214339,2026-12-22
 busy,busy-214345,2026-12-22
@@ -2285,6 +2288,7 @@ busy,busy-214351,2026-12-19
 busy,busy-214354,2026-12-22
 busy,busy-214360,2026-12-22
 busy,busy-214369,2026-12-19
+busy,busy-214372,2026-12-23
 busy,busy-214375,2026-12-19
 busy,busy-214378,2026-12-22
 busy,busy-214381,2026-12-22
@@ -2303,6 +2307,7 @@ busy,busy-214432,2026-12-22
 busy,busy-214435,2026-12-19
 busy,busy-214438,2026-12-22
 busy,busy-214441,2026-12-19
+busy,busy-214447,2026-12-23
 busy,busy-214450,2026-12-22
 busy,busy-214453,2026-12-22
 busy,busy-214456,2026-12-19
@@ -2361,12 +2366,29 @@ busy,busy-214657,2026-12-22
 busy,busy-214663,2026-12-22
 busy,busy-214666,2026-12-22
 busy,busy-214669,2026-12-22
+busy,busy-214672,2026-12-23
+busy,busy-214675,2026-12-23
+busy,busy-214678,2026-12-23
+busy,busy-214684,2026-12-23
+busy,busy-214690,2026-12-23
+busy,busy-214693,2026-12-23
+busy,busy-214696,2026-12-23
+busy,busy-214699,2026-12-23
+busy,busy-214702,2026-12-23
+busy,busy-214708,2026-12-23
+busy,busy-214711,2026-12-23
+busy,busy-214714,2026-12-23
+busy,busy-214720,2026-12-23
+busy,busy-214723,2026-12-23
+busy,busy-214726,2026-12-23
+busy,busy-214729,2026-12-23
 hellojob,1-sayli-istehlak-kreditleri-bolmesinin-kicik-eksperti-1672,2026-11-27
 hellojob,1-sayli-istehlak-kreditleri-bolmesinin-kicik-eksperti-1685,2026-11-27
 hellojob,1-sayli-istehlak-kreditleri-bolmesinin-kicik-eksperti-1690,2026-11-28
 hellojob,1-sayli-istehlak-kreditleri-bolmesinin-kicik-eksperti-1734,2026-12-11
 hellojob,1-sayli-istehlak-kreditleri-bolmesinin-kicik-eksperti-1737,2026-12-15
 hellojob,1-sayli-istehlak-kreditleri-bolmesinin-kicik-eksperti-1740,2026-12-17
+hellojob,1-sayli-istehlak-kreditleri-bolmesinin-kicik-eksperti-1748,2026-12-23
 hellojob,1-sayli-istehlak-kreditleri-bolmesinin-tecrubecisi-1693,2026-11-28
 hellojob,1-sayli-mikrokreditler-bolmesinin-resmilesdirme-uzre-tecrubecisi-1689,2026-11-28
 hellojob,1-sayli-mikrokreditler-bolmesinin-resmilesdirme-uzre-tecrubecisi-1714,2026-12-02
@@ -2386,6 +2408,7 @@ hellojob,agent-sebekesi-uzre-satis-ve-distribusiya-sobesiaparici-mutexessisi-260
 hellojob,agent-sebekesi-uzre-satis-ve-distribusiya-uzre-aparici-mutexessisi-810026432,2026-12-22
 hellojob,agile-kouc-8852,2026-11-27
 hellojob,ai-governance-uzre-aparici-bas-mutexessis-9100,2026-12-01
+hellojob,ai-platformalari-uzre-muhendis-9348,2026-12-23
 hellojob,ai-uzre-arxitektor-330396142,2026-12-06
 hellojob,ai-video-motion-designer-4069000179,2026-12-18
 hellojob,aiml-engineer-1841239744,2026-12-05
@@ -2450,6 +2473,10 @@ hellojob,azerbaycan-dili-muellimi-azerbaycan-ve-rus-bolmeleri-uzre,2026-12-03
 hellojob,azerbaycan-dilini-xarici-dil-kimi-tedris-eden-muellim,2026-11-27
 hellojob,b1-b2-lisenziyali-teyyare-texniki-muhendisi-lame-b1-b2-licensed-aircraft-maintenance-engineer-lame-3569508618,2026-11-27
 hellojob,b2b-satis-mutexessisi-17918073,2026-12-02
+hellojob,b2b-satis-uzre-regional-mutexessis-17918649,2026-12-23
+hellojob,b2b-satis-uzre-regional-mutexessis-17918651,2026-12-23
+hellojob,b2b-satis-ve-emeliyyatlar-uzre-mutexessis-2404496651,2026-12-23
+hellojob,b2b-satis-ve-tehlil-uzre-aparicibas-mutexessis-506991230,2026-12-23
 hellojob,b2b-satis-ve-terefdasliq-uzre-mutexessis-17918436,2026-12-15
 hellojob,back-end-proqramlasdirma-funksional-sahesinin-bas-mutexessisi-1476792819,2026-12-17
 hellojob,back-end-proqramlasdirma-funksional-sahesinin-kicik-mutexessisi-4231279026,2026-12-16
@@ -2640,6 +2667,7 @@ hellojob,energetika-muhendisi-17708182,2026-11-27
 hellojob,erazi-teftisi-uzre-kicik-mutexessis,2026-12-18
 hellojob,erken-gecikmelerle-is-bolmesi-mutexessis-aparici-mutexessis-2676852832,2026-11-27
 hellojob,estetik-xidmetler-uzre-konsultant,2026-12-12
+hellojob,evam-platformasi-uzre-tecrubeci-evam-system-development-intern-2071603590,2026-12-23
 hellojob,exam-coordinator-17918430,2026-12-16
 hellojob,export-manager-3166364891,2026-12-12
 hellojob,external-communications-specialist-840269255,2026-11-27
@@ -2658,6 +2686,8 @@ hellojob,frezerci-baki-lokomotiv-deposu-2971680308,2026-11-27
 hellojob,front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-2800872585,2026-12-17
 hellojob,fulfillment-wms-operator-9293,2026-12-18
 hellojob,full-stack-developer-17917877,2026-11-27
+hellojob,gence-filiali-adminstrativ-isci-3552352699,2026-12-23
+hellojob,gence-filiali-borclarin-ilkin-teqibi-uzre-kicik-mutexessis,2026-12-23
 hellojob,gence-filiali-kassa-xidmetleri-uzre-kicik-mutexessis-mutexessis-1364189694,2026-11-27
 hellojob,general-english-instructor-17917684,2026-11-27
 hellojob,girovlarin-idare-edilmesi-sobesinin-assistenti-1574900686,2026-11-27
@@ -2757,6 +2787,7 @@ hellojob,ios-developer-9248,2026-12-12
 hellojob,ios-developer-proqramlasdirma-idaresinin-interfeyslerin-tetbiqi-sobesi-2854788072,2026-11-27
 hellojob,iqtisadci-baki-939392330,2026-11-27
 hellojob,iqtisadcidata-analitik-baki-limani-3506286570,2026-12-18
+hellojob,isareverme-ve-rabite-uzre-elektrik-mexaniki-baki-712735899,2026-12-23
 hellojob,isareverme-ve-rabite-uzre-elektrik-mexaniki-boyuk-kesik-2253580103,2026-12-12
 hellojob,isareverme-ve-rabite-uzre-elektrik-mexaniki-kurdemir-sigirli-kendi-3760122597,2026-12-11
 hellojob,isareverme-ve-rabite-uzre-elektrik-mexaniki-ucar-mususlu-kendi-3020456126,2026-12-11
@@ -2915,6 +2946,7 @@ hellojob,magaza-meneceri-17917997,2026-12-01
 hellojob,magaza-meneceri-17918162,2026-12-04
 hellojob,magaza-meneceri-17918183,2026-12-05
 hellojob,magaza-meneceri-17918478,2026-12-16
+hellojob,magaza-meneceri-17918667,2026-12-23
 hellojob,magaza-mudiri-17918548,2026-12-18
 hellojob,magaza-rehberi-semkir-232401183,2026-11-27
 hellojob,magaza-stok-planlama-meneceri,2026-12-08
@@ -3021,8 +3053,10 @@ hellojob,muhasib-operator-17917664,2026-11-27
 hellojob,muhendis-17284508,2026-11-27
 hellojob,muhendis-komekcisi-17550184,2026-11-27
 hellojob,muhendis-proqramlasdirici-hava-yollari-reqemsal-mehsullar-merkezi-1067450004,2026-11-27
+hellojob,muhendis-proqramlasdirici-hava-yollari-reqemsal-mehsullar-merkezi-4118036091,2026-12-23
 hellojob,muhendislik-layihelendirmesi-uzre-mutexessisler,2026-12-17
 hellojob,muhendislik-ve-texnoloji-platformalar-ekspert-merkezi-funksional-lider-9086,2026-11-27
+hellojob,muqavile-operatoru-merdekan-2284744732,2026-12-23
 hellojob,musteri-elaqeleri-ve-satis-uzre-tecrubeci-customer-support-sales-intern,2026-12-09
 hellojob,musteri-ile-unsiyyet-qrupunun-bas-mutexessisi-74608765,2026-12-06
 hellojob,musteri-meneceri-assistenti-gence-filiali-2561444984,2026-11-27
@@ -3067,6 +3101,7 @@ hellojob,nezaret-sobesinin-nezaretcisi-626637836,2026-12-12
 hellojob,nezaret-sobesinin-operator-nezaretcisi-2360054108,2026-11-27
 hellojob,nezaretci-17716256,2026-11-27
 hellojob,nezaretci-17918145,2026-12-04
+hellojob,nuve-spektroskopiyasi-ve-radiokimya-sobesinin-mudiri-101347367,2026-12-23
 hellojob,odenis-infrastrukturunun-teskili-idaresinin-reqemsal-bankciliq-sobesi-odenis-emeliyyatlari-texnologiyalari-uzre-174051210,2026-12-04
 hellojob,odenisler-ve-kart-mehsullari-istiqameti-uzre-mutexessisaparici-bas-mutexessis-3478183250,2026-11-27
 hellojob,odenisler-ve-kart-mehsullari-istiqameti-uzremutexessisaparici-bas-mutexessis-3935572141,2026-11-27
@@ -3097,6 +3132,7 @@ hellojob,operator-4113147328,2026-12-04
 hellojob,optik-konsultant,2026-11-27
 hellojob,optika-uzre-mutexessis-17917614,2026-11-27
 hellojob,optika-uzre-mutexessis-17917665,2026-11-27
+hellojob,optika-uzre-mutexessis-17917665-17918657,2026-12-23
 hellojob,optimallasdira-bolmesinin-eksperti-camunda-developer-1667,2026-11-27
 hellojob,optimallasdirma-bolmesinin-aparici-eksperti-1696,2026-12-02
 hellojob,optimallasdirma-bolmesinin-aparici-eksperti-camunda-developer-1668,2026-11-27
@@ -3148,6 +3184,7 @@ hellojob,project-manager-184881350,2026-12-17
 hellojob,promo-satici-17918601,2026-12-21
 hellojob,promouter-17819227,2026-11-27
 hellojob,psixoloq-pedaqoq-loqoped-defektoloq-naxcivan-filiali,2026-12-06
+hellojob,pvc-membran-ustasi,2026-12-23
 hellojob,qa-muhendis-fintech-biznesi-8944,2026-11-27
 hellojob,qa-muhendis-tecrubeci-8995,2026-11-27
 hellojob,qa-muhendis-tecrubeci-9268,2026-12-16
@@ -3415,6 +3452,7 @@ hellojob,smm-menecer-17918469,2026-12-16
 hellojob,smm-mobiloqraf-kontent-kreator,2026-11-27
 hellojob,smm-mutexessisi-17918005,2026-12-01
 hellojob,smm-mutexessisi-17918237,2026-12-08
+hellojob,smm-mutexessisi-online-cavablamamagaza,2026-12-23
 hellojob,smm-mutexessisi-ve-satis-temsilcisi,2026-12-11
 hellojob,smm-ve-canli-yayimlar-uzre-mutexessis-17917895,2026-11-27
 hellojob,social-media-intern-tecrubeci,2026-12-03
@@ -3560,6 +3598,7 @@ hellojob,xadime-2730757597,2026-12-18
 hellojob,xadime-553123725,2026-11-27
 hellojob,xadime-sirvan-5506,2026-11-27
 hellojob,xadime-xankendi-5479,2026-11-27
+hellojob,xalqlar-filialinin-mikrokreditler-bolmesinin-mutexessisiaparici-mutexessisi-9339,2026-12-23
 hellojob,xaricde-tehsil-uzre-konsultant-satis,2026-12-03
 hellojob,xaricde-tehsil-uzre-koordinator,2026-12-06
 hellojob,xaricde-tehsil-uzre-mutexessis-17237346,2026-11-27
@@ -3577,6 +3616,7 @@ hellojob,xezinedar-17812614,2026-11-27
 hellojob,xezinedar-gence-filiali-137670109,2026-12-12
 hellojob,xezinedar-terter-filiali,2026-11-27
 hellojob,xidmet-bolmesinin-kicik-eksperti-1723,2026-12-02
+hellojob,xidmet-bolmesinin-kicik-eksperti-1749,2026-12-23
 hellojob,xidmet-keyfiyyetinin-olculmesi-sobesinin-reis-muavini-3362164904,2026-12-22
 hellojob,xidmet-merkezleri-uzre-kicik-mutexessis-5580,2026-12-03
 hellojob,xidmet-merkezleri-uzre-kicik-mutexessis-gence-5581,2026-12-03
