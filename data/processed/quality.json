@@ -1,5 +1,5 @@
 {
-  "active_it": 195,
+  "active_it": 185,
   "other_it_titles": [
     "Специалист по отчётности",
     "Специалист по НСИ (Data Specialist)",
@@ -21,8 +21,9 @@
     "IT Auditor / Leading IT Auditor",
     "Keyfiyyətin Təminatı Ekspert Mərkəzinin Baş Mütəxəssisi",
     "Asset Data & Standards Manager",
-    "IT / OT qrup rəhbəri"
+    "IT / OT qrup rəhbəri",
+    "Keyfiyyətin təminatı bölməsinin eksperti"
   ],
   "warnings": [],
-  "salary_share": 0.152
+  "salary_share": 0.155
 }
