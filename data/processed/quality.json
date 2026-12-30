@@ -1,8 +1,6 @@
 {
-  "active_it": 170,
+  "active_it": 158,
   "other_it_titles": [
-    "Специалист по отчётности",
-    "Специалист по НСИ (Data Specialist)",
     "Kateqoriya üzrə menecer (İT sahəsi üzrə)",
     "Avtomatlaşdırılmış əməliyyat sisteminin dəstəklənməsi üzrə mütəxəssis",
     "Mehsul sahibi – Cards Squad",
@@ -29,5 +27,5 @@
     "Kiçik və Orta Sahibkarlıq Bankçılığı departamentinin KOS Bakı Filialları üzrə Satış və Əməliyyatlar/ Mərkəzi şöbəsinin Nağd Əməliyyatlar qrupunun Xəzinədarı"
   ],
   "warnings": [],
-  "salary_share": 0.151
+  "salary_share": 0.138
 }
