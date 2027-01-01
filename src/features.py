@@ -22,7 +22,10 @@ IT_CATEGORY_PATTERN = (r"Texnologiya|Veb[ -]dizayn|UI/UX|İnformasiya texnologiy
 CYRILLIC_IT = r"программист|разработчик|аналитик данных|системн\w* администратор|тестировщик|\b1с\b|devops|информационн\w* технолог"
 EXCLUDE_PATTERN = (r"^satış|kredit|lombard|marketinq|marketing|smm|sürücü|anbar|mühasib|hüquq|\bmep\b|q[ac]\s*[/\\]\s*q[ac]|supermarketlər şəbəkə|usta|kassir|tikinti|smeta|hovuz|havalandırma|mexanik|lokomotiv|avtoelektrik|konsolidasiya"
                    r"|mobiloqraf|mobilqraf|reels|videoqraf|video creator|сотрудник бара|laborator|investisiya|financial"
-                   r"|maliyyə və kommersiya|mağaza|stomatoloq|stomatoloji|korporativ satış|ofis inzibatçı|qeydiyyat üzrə")
+                   r"|maliyyə və kommersiya|mağaza|stomatoloq|stomatoloji|korporativ satış|ofis inzibatçı|qeydiyyat üzrə"
+                   r"|maşinist|xəzinədar|\bcivil\b|hava limanlarının .*keyfiyyətə nəzarət|yanacaq-sürtgü|\(elektrik\)|elektrik (?:texnik|mühəndis)"
+                   r"|agent şəbəkəsi|partnyor şəbəkə|müştəri xidmətləri təmsil|^\s*model\s*$|business developer"
+                   r"|^sales (?:manager|specialist)|менеджер по продажам|kontent menecer|(?:video|visual) & motion")
 
 SKILLS = {
     "SQL": r"\bsql\b|t-sql|pl/sql",
