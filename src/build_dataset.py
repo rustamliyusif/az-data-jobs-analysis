@@ -12,7 +12,7 @@ RAW_DIR = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 HISTORY_PATH = PROCESSED / "vacancies_history.csv"
 SEEN_PATH = PROCESSED / "seen_ids.csv"
-SOURCES = ["hellojob", "busy", "jobsearch"]
+SOURCES = ["hellojob", "busy", "jobsearch", "smartjob"]
 
 
 def latest_date(source: str) -> str | None:

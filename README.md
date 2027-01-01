@@ -57,6 +57,7 @@ I scraped and analyzed **data & analytics vacancies in Azerbaijan** to answer a 
 src/scraper.py        hellojob.az: read the vacancy sitemap → download only vacancies not seen before → parse JSON-LD + page text
 src/busy_scraper.py   busy.az: read the live-vacancies sitemap → download only new vacancies → parse JSON-LD (salary included)
 src/jobsearch_scraper.py  jobsearch.az: read the sitemap → download only new, unexpired vacancies → parse JSON-LD (no salary or category)
+src/smartjob_scraper.py  smartjob.az: read the jobs sitemap → download only new, unexpired vacancies → parse JSON-LD (category and salary included)
 src/features.py       filter IT roles by title → 18 role families, seniority, min. experience, 50+ skill flags
 src/build_dataset.py  new vacancies → features; active ids → last_seen; writes vacancies_history.csv and seen_ids.csv
 src/check_sources.py  fails the daily run when a source returned no vacancies
@@ -81,6 +82,7 @@ pip install -r requirements.txt
 python src/scraper.py            # hellojob.az, new vacancies only (add --full to re-download all)
 python src/busy_scraper.py       # busy.az, new vacancies only
 python src/jobsearch_scraper.py  # jobsearch.az, new vacancies only
+python src/smartjob_scraper.py   # smartjob.az, new vacancies only
 python src/build_dataset.py      # updates data/processed/vacancies_history.csv
 jupyter notebook notebooks/analysis.ipynb
 python src/build_site.py         # static site into site/

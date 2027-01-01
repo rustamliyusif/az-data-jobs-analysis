@@ -179,6 +179,7 @@ def build_features(raw: pd.DataFrame) -> pd.DataFrame:
     df["category"] = df["category"].str.replace(r"^Ana səhifə > Vakansiyalar > ", "", regex=True)
     columns = ["id", "title", "company", "category", "date_posted", "valid_through", "city",
                "role_family", "seniority", "min_experience_years", "work_format", "salary_disclosed", "salary_from", "salary_to"]
+    columns += ["url"] if "url" in df else []
     return pd.concat([df[columns], skills], axis=1).reset_index(drop=True)
 
 

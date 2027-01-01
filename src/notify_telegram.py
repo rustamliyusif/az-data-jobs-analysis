@@ -22,6 +22,8 @@ def vacancy_url(row: pd.Series) -> str:
         return f"https://busy.az/vacancy/{row['id'].removeprefix('busy-')}"
     if row["source"] == "jobsearch":
         return f"https://jobsearch.az/vacancies/{row['id'].removeprefix('jobsearch-')}"
+    if row["source"] == "smartjob":
+        return row["url"]
     return f"https://www.hellojob.az/vakansiya/{row['id']}"
 
 
@@ -87,7 +89,7 @@ def build_messages(date: str, rows: pd.DataFrame) -> list[str]:
 
 WELCOME = (
     "👋 <b>AZ IT Vakansiyaları</b>\n\n"
-    "Hər gün səhər saat 08:00 radələrində hellojob.az, busy.az və jobsearch.az-da yeni çıxan IT vakansiyaları burada paylaşılır.\n\n"
+    "Hər gün səhər saat 08:00 radələrində hellojob.az, busy.az, jobsearch.az və smartjob.az-da yeni çıxan IT vakansiyaları burada paylaşılır.\n\n"
     f"📊 Bacarıqlar, maaşlar və bütün vakansiyalar: {DASHBOARD}"
 )
 
