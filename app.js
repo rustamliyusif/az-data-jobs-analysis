@@ -5,7 +5,7 @@
   const TECH = S.map((s, i) => i).filter(i => !LANG.has(S[i]));
   const LEVELS = ["Intern", "Junior / Mid", "Senior", "Lead / Head"];
   const FORMATS = ["Ofis", "Hibrid", "Remote"];
-  const SOURCES = ["hellojob.az", "busy.az", "boss.az"];
+  const SOURCES = ["hellojob.az", "busy.az", "jobsearch.az"];
   const TABS = ["Bacarıqlar", "Vakansiyalar", "Junior", "Nə öyrənməli?", "Maaşlar", "Şirkətlər", "Trend"];
   const MATCH = 0.5;
   const UPDATED = new Date(D.updated + "T00:00:00");
