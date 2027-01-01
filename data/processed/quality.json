@@ -1,5 +1,5 @@
 {
-  "active_it": 210,
+  "active_it": 261,
   "other_it_titles": [
     "Kateqoriya üzrə menecer (İT sahəsi üzrə)",
     "Avtomatlaşdırılmış əməliyyat sisteminin dəstəklənməsi üzrə mütəxəssis",
@@ -37,9 +37,17 @@
     "İT menecer",
     "Data İdarəetməsi şöbəsinin rəhbəri",
     "Mobil Cihazların Servis Xidmətləri üzrə Nəzarətçi",
-    "Qrafik Dizayner / İT Assistenti"
+    "Qrafik Dizayner / İT Assistenti",
+    "IT Tender & Sales Documentation Coordinator",
+    "Maliyyə üzrə Biznes Tərəfdaşlığı Şöbəsinin Data Anatlitiki",
+    "IT Service Intern",
+    "Head of IT",
+    "Data Platformaları üzrə Aparıcı Mühəndis",
+    "Data Services Platforms Unit Engineer / Data Xidmətləri Platformaları üzrə Mühəndis (Ştatdankənar)",
+    "Aparıcı sistem və verilənlər bazası mühəndisi (MS SQL Server, Oracle, PostgreSQL)",
+    "Data departamenti \\ Data əməliyyatları bölməsi \\ Böyük mütəxəssis"
   ],
   "warnings": [],
   "failed_sources": [],
-  "salary_share": 0.085
+  "salary_share": 0.076
 }
