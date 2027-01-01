@@ -17,9 +17,10 @@ IT_ROLE_PATTERN = (
 )
 IT_CATEGORY_PATTERN = (r"Texnologiya|Veb[ -]dizayn|UI/UX|İnformasiya texnologiyaları|Proqramlaşdırma|Sistem idarəetməsi"
                        r"|\bİT mütəxəssisi|\bİT layihələrin|Məlumat bazasının|Texniki avadanlıq|Proqram təminatı"
-                       r"|IT Helpdesk|1C inzibatçısı|Məlumat analitikası|application developer|Kibertəhlükəsizlik")
+                       r"|IT Helpdesk|1C inzibatçısı|Məlumat analitikası|application developer|Kibertəhlükəsizlik"
+                       r"|Sistem administratoru|Data science|IT sahəsində|IT security|Help desk|Şəbəkə \(Network\)|Product Owner")
 CYRILLIC_IT = r"программист|разработчик|аналитик данных|системн\w* администратор|тестировщик|\b1с\b|devops|информационн\w* технолог"
-EXCLUDE_PATTERN = (r"^satış|kredit|lombard|marketinq|marketing|smm|sürücü|anbar|mühasib|hüquq|\bmep\b|qa/qc|usta|kassir|tikinti|smeta|hovuz|havalandırma|mexanik|lokomotiv|avtoelektrik|konsolidasiya"
+EXCLUDE_PATTERN = (r"^satış|kredit|lombard|marketinq|marketing|smm|sürücü|anbar|mühasib|hüquq|\bmep\b|q[ac]\s*[/\\]\s*q[ac]|supermarketlər şəbəkə|usta|kassir|tikinti|smeta|hovuz|havalandırma|mexanik|lokomotiv|avtoelektrik|konsolidasiya"
                    r"|mobiloqraf|mobilqraf|reels|videoqraf|video creator|сотрудник бара|laborator|investisiya|financial"
                    r"|maliyyə və kommersiya|mağaza|stomatoloq|stomatoloji|korporativ satış|ofis inzibatçı|qeydiyyat üzrə")
 
