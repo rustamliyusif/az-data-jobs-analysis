@@ -4,11 +4,12 @@ import re
 import time
 from datetime import date
 
-from scraper import RAW_DIR, clean, fetch, load_seen, make_session
-from boss_scraper import HEADERS, html_text
+from scraper import RAW_DIR, clean, fetch, html_text, load_seen, make_session
 
 BASE_URL = "https://busy.az"
 SITEMAP = f"{BASE_URL}/sitemap/live-vacancies.xml"
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                         "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
 
 
 def vacancy_id(url: str) -> str | None:

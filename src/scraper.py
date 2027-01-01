@@ -3,6 +3,7 @@ import json
 import re
 import time
 from datetime import date
+from html import unescape
 from pathlib import Path
 
 import pandas as pd
@@ -44,6 +45,10 @@ def fetch(session: requests.Session, url: str, **kwargs) -> str | None:
 def clean(text: str) -> str:
     text = re.sub(r"https?://\S+", "", text or "")
     return re.sub(r"\s+", " ", text).strip()
+
+
+def html_text(value: str | None) -> str:
+    return clean(BeautifulSoup(unescape(value or ""), "html.parser").get_text(" "))
 
 
 def sitemap_vacancy_paths(session: requests.Session) -> list[str]:

@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "43 3 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test run: small jobsearch.az sample, no commit, no Telegram"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,7 +40,7 @@ jobs:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -49,18 +54,19 @@ jobs:
       - name: Scrape hellojob.az
         run: python src/scraper.py --delay 0.7
 
-      - name: Scrape boss.az
-        continue-on-error: true
-        run: python src/boss_scraper.py
-
       - name: Scrape busy.az
         continue-on-error: true
         run: python src/busy_scraper.py --delay 0.7
+
+      - name: Scrape jobsearch.az
+        continue-on-error: true
+        run: python src/jobsearch_scraper.py --delay 0.7 ${{ inputs.dry_run && '--limit 30' || '' }}
 
       - name: Update dataset
         run: python src/build_dataset.py
 
       - name: Commit changes
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
@@ -69,6 +75,7 @@ jobs:
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
 
       - name: Notify Telegram
+        if: ${{ !inputs.dry_run }}
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -76,6 +83,7 @@ jobs:
         run: python src/notify_telegram.py
 
       - name: Personal alerts
+        if: ${{ !inputs.dry_run }}
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -86,3 +94,6 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Bot state update"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+
+      - name: Check sources
+        run: python src/check_sources.py

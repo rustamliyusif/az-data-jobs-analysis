@@ -21,8 +21,8 @@ GITHUB = "https://github.com/rustamliyusif/az-data-jobs-analysis"
 SKILL_COLUMNS = list(SKILLS)
 LANGUAGES = ["English", "Russian"]
 TECH = [s for s in SKILL_COLUMNS if s not in LANGUAGES]
-SOURCE_NAMES = {"hellojob": "hellojob.az", "boss": "boss.az", "busy": "busy.az"}
-SOURCE_PRIORITY = {"hellojob": 0, "busy": 1, "boss": 2}
+SOURCE_NAMES = {"hellojob": "hellojob.az", "boss": "boss.az", "busy": "busy.az", "jobsearch": "jobsearch.az"}
+SOURCE_PRIORITY = {"hellojob": 0, "busy": 1, "jobsearch": 2, "boss": 3}
 SENIORITY_ORDER = ["Intern", "Junior / Mid", "Senior", "Lead / Head"]
 JUNIOR_TITLE = r"junior|trainee|intern|təcrübəçi|təcrübə proqram|kiçik (?:mütəxəssis|proqramçı|analitik|mühəndis|developer)"
 AZ_TRANSLIT = str.maketrans("əğıöüşçƏĞIİÖÜŞÇ", "egiouscegiiousc")
@@ -39,6 +39,8 @@ def vacancy_url(source: str, vid: str) -> str:
         return f"https://boss.az/vacancies/{vid.removeprefix('boss-')}"
     if source == "busy":
         return f"https://busy.az/vacancy/{vid.removeprefix('busy-')}"
+    if source == "jobsearch":
+        return f"https://jobsearch.az/vacancies/{vid.removeprefix('jobsearch-')}"
     return f"https://www.hellojob.az/vakansiya/{vid}"
 
 
@@ -136,7 +138,7 @@ def head(title: str, description: str, path: str, prefix: str) -> str:
 
 def foot(prefix: str, latest: pd.Timestamp, script: str = "") -> str:
     return f"""<footer class="foot">
-  <p>Son yenilənmə: {az_date(latest)}. Data hər səhər hellojob.az, busy.az və boss.az-dan yığılır.
+  <p>Son yenilənmə: {az_date(latest)}. Data hər səhər hellojob.az, busy.az və jobsearch.az-dan yığılır.
   Bacarıqlar elan mətnindən açar sözlərlə tapılır, nəticələr təxminidir.
   Yeni vakansiyalar <a href="{TELEGRAM}" target="_blank" rel="noopener">Telegram kanalında</a>, kod
   <a href="{GITHUB}" target="_blank" rel="noopener">GitHub-da</a>. Hazırladı: Yusif Rustamli.</p>
@@ -160,7 +162,7 @@ def vacancy_rows(frame: pd.DataFrame) -> str:
     for r in frame.itertuples():
         exp = "" if pd.isna(r.min_experience_years) else f"{r.min_experience_years:.0f} il"
         rows.append(f"<tr><td><a href=\"{escape(r.url)}\" target=\"_blank\" rel=\"noopener nofollow\">{escape(r.title)}</a></td>"
-                    f"<td>{escape(str(r.company))}</td><td>{exp}</td><td>{salary_text(r)}</td>"
+                    f"<td>{escape(r.company) if isinstance(r.company, str) else '—'}</td><td>{exp}</td><td>{salary_text(r)}</td>"
                     f"<td>{r.posted.strftime('%d.%m.%Y')}</td></tr>")
     return ("<div class=\"tablewrap\"><table class=\"jobs\"><thead><tr><th>Vəzifə</th><th>Şirkət</th><th>Təcrübə</th>"
             "<th>Maaş</th><th>Tarix</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>")
@@ -189,7 +191,7 @@ def directory(active: pd.DataFrame, prefix: str) -> str:
 def landing_page(active: pd.DataFrame, latest: pd.Timestamp, data: dict) -> str:
     title = f"Azərbaycanda IT vakansiyaları və bacarıq tələbi — {len(active)} aktiv vakansiya | AZ IT Jobs"
     description = (f"Bakıda bu gün {len(active)} IT vakansiyası açıqdır. Hansı bacarıqlar tələb olunur, hansı şirkətlər işçi axtarır, "
-                   "maaşlar və junior imkanlar. Hər səhər hellojob.az, busy.az və boss.az-dan yenilənir.")
+                   "maaşlar və junior imkanlar. Hər səhər hellojob.az, busy.az və jobsearch.az-dan yenilənir.")
     demand = (active[TECH].mean() * 100).sort_values(ascending=False)
     static_skills = "".join(f"<li>{escape(s)} <span>{v:.0f}%</span></li>" for s, v in demand.head(10).items())
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -197,7 +199,7 @@ def landing_page(active: pd.DataFrame, latest: pd.Timestamp, data: dict) -> str:
 <main id="app" class="wrap">
   <section class="hero">
     <h1>Bakıda bu gün <span class="count">{len(active)}</span> IT vakansiyası açıqdır.</h1>
-    <p class="lede">{active['company'].nunique()} şirkətin elanlarını hellojob.az, busy.az və boss.az-dan hər səhər yığırıq, eyni elanın
+    <p class="lede">{active['company'].nunique()} şirkətin elanlarını hellojob.az, busy.az və jobsearch.az-dan hər səhər yığırıq, eyni elanın
     təkrarlarını birləşdiririk. Bildiyin bacarıqları seç, bazarın sənə nə dediyinə bax.</p>
   </section>
   <section class="ask" id="ask">

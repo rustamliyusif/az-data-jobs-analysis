@@ -20,7 +20,14 @@ def vacancy_url(row: pd.Series) -> str:
         return f"https://boss.az/vacancies/{row['id'].removeprefix('boss-')}"
     if row["source"] == "busy":
         return f"https://busy.az/vacancy/{row['id'].removeprefix('busy-')}"
+    if row["source"] == "jobsearch":
+        return f"https://jobsearch.az/vacancies/{row['id'].removeprefix('jobsearch-')}"
     return f"https://www.hellojob.az/vakansiya/{row['id']}"
+
+
+def company_text(row: pd.Series) -> str:
+    company = row["company"]
+    return f" — {escape(company)}" if isinstance(company, str) and company else ""
 
 
 def salary_text(row: pd.Series) -> str:
@@ -39,7 +46,7 @@ def new_vacancies() -> tuple[str, pd.DataFrame]:
     is_new = history.apply(lambda r: r["source"] in established and dates.get(r["source"]) == r["first_seen"], axis=1)
     new = history[is_new]
     if "dup_key" in history:
-        known = set(history.loc[~is_new, "dup_key"])
+        known = set(history.loc[history["first_seen"] < max(dates.values()), "dup_key"])
         new = new[~new["dup_key"].isin(known)].drop_duplicates("dup_key")
     return max(dates.values()), new.sort_values(["role_family", "title"])
 
@@ -62,7 +69,7 @@ def build_messages(date: str, rows: pd.DataFrame) -> list[str]:
     day = pd.Timestamp(date).strftime("%d.%m.%Y")
     header = f"🆕 <b>Yeni IT vakansiyaları — {day}</b> ({len(rows)})\n"
     lines = [
-        f"• <a href=\"{vacancy_url(r)}\">{escape(r['title'])}</a> — {escape(str(r['company']))}{salary_text(r)}"
+        f"• <a href=\"{vacancy_url(r)}\">{escape(r['title'])}</a>{company_text(r)}{salary_text(r)}"
         for _, r in rows.head(MAX_ITEMS).iterrows()
     ]
     footer = f"\n📊 Bütün vakansiyalar və analiz: {DASHBOARD}"
@@ -80,7 +87,7 @@ def build_messages(date: str, rows: pd.DataFrame) -> list[str]:
 
 WELCOME = (
     "👋 <b>AZ IT Vakansiyaları</b>\n\n"
-    "Hər gün səhər saat 08:00 radələrində hellojob.az, busy.az və boss.az-da yeni çıxan IT vakansiyaları burada paylaşılır.\n\n"
+    "Hər gün səhər saat 08:00 radələrində hellojob.az, busy.az və jobsearch.az-da yeni çıxan IT vakansiyaları burada paylaşılır.\n\n"
     f"📊 Bacarıqlar, maaşlar və bütün vakansiyalar: {DASHBOARD}"
 )
 
