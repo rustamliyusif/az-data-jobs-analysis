@@ -15,7 +15,13 @@
     "date": "2027-01-01",
     "active_listings": 1873,
     "downloaded": 1960,
-    "it_active": 111
+    "it_active": 110
   },
-  "history_total": 499
+  "smartjob": {
+    "date": "2027-01-01",
+    "active_listings": 726,
+    "downloaded": 726,
+    "it_active": 74
+  },
+  "history_total": 572
 }

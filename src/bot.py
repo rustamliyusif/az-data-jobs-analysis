@@ -32,7 +32,7 @@ LEVELS = [
 
 HELP = (
     "👋 <b>AZ IT Jobs botu</b>\n\n"
-    "Hər səhər hellojob.az, busy.az və jobsearch.az-da çıxan yeni IT vakansiyalarından "
+    "Hər səhər hellojob.az, busy.az, jobsearch.az və smartjob.az-da çıxan yeni IT vakansiyalarından "
     "yalnız sənin bacarıqlarına uyğun olanları göndərirəm.\n\n"
     "<b>Bacarıqlarını yaz:</b>\n"
     "<code>/skills SQL, Python, Power BI, English</code>\n\n"

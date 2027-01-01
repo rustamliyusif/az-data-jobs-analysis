@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Test run: small jobsearch.az sample, no commit, no Telegram"
+        description: "Test run: small jobsearch.az and smartjob.az samples, no commit, no Telegram"
         type: boolean
         default: false
 
@@ -61,6 +61,10 @@ jobs:
       - name: Scrape jobsearch.az
         continue-on-error: true
         run: python src/jobsearch_scraper.py --delay 0.7 ${{ inputs.dry_run && '--limit 30' || '' }}
+
+      - name: Scrape smartjob.az
+        continue-on-error: true
+        run: python src/smartjob_scraper.py --delay 0.7 ${{ inputs.dry_run && '--limit 30' || '' }}
 
       - name: Update dataset
         run: python src/build_dataset.py

@@ -21,8 +21,8 @@ GITHUB = "https://github.com/rustamliyusif/az-data-jobs-analysis"
 SKILL_COLUMNS = list(SKILLS)
 LANGUAGES = ["English", "Russian"]
 TECH = [s for s in SKILL_COLUMNS if s not in LANGUAGES]
-SOURCE_NAMES = {"hellojob": "hellojob.az", "boss": "boss.az", "busy": "busy.az", "jobsearch": "jobsearch.az"}
-SOURCE_PRIORITY = {"hellojob": 0, "busy": 1, "jobsearch": 2, "boss": 3}
+SOURCE_NAMES = {"hellojob": "hellojob.az", "boss": "boss.az", "busy": "busy.az", "jobsearch": "jobsearch.az", "smartjob": "smartjob.az"}
+SOURCE_PRIORITY = {"hellojob": 0, "busy": 1, "jobsearch": 2, "smartjob": 3, "boss": 4}
 SENIORITY_ORDER = ["Intern", "Junior / Mid", "Senior", "Lead / Head"]
 JUNIOR_TITLE = r"junior|trainee|intern|təcrübəçi|təcrübə proqram|kiçik (?:mütəxəssis|proqramçı|analitik|mühəndis|developer)"
 AZ_TRANSLIT = str.maketrans("əğıöüşçƏĞIİÖÜŞÇ", "egiouscegiiousc")
@@ -34,13 +34,15 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-") or "x"
 
 
-def vacancy_url(source: str, vid: str) -> str:
+def vacancy_url(source: str, vid: str, url: str) -> str:
     if source == "boss":
         return f"https://boss.az/vacancies/{vid.removeprefix('boss-')}"
     if source == "busy":
         return f"https://busy.az/vacancy/{vid.removeprefix('busy-')}"
     if source == "jobsearch":
         return f"https://jobsearch.az/vacancies/{vid.removeprefix('jobsearch-')}"
+    if source == "smartjob":
+        return url
     return f"https://www.hellojob.az/vakansiya/{vid}"
 
 
@@ -60,7 +62,9 @@ def load() -> tuple[pd.DataFrame, pd.DataFrame, pd.Timestamp]:
         history[column] = pd.to_numeric(history[column], errors="coerce") if column in history else float("nan")
     history["work_format"] = history["work_format"].fillna("—") if "work_format" in history else "—"
     history["posted"] = pd.to_datetime(history["date_posted"], errors="coerce").fillna(pd.to_datetime(history["first_seen"]))
-    history["url"] = [vacancy_url(s, i) for s, i in zip(history["source"], history["id"])]
+    if "url" not in history:
+        history["url"] = None
+    history["url"] = [vacancy_url(s, i, u) for s, i, u in zip(history["source"], history["id"], history["url"])]
     active = history[[dates.get(s) == d for s, d in zip(history["source"], history["last_seen"])]]
     sources = active.groupby("dup_key")["source"].agg(lambda s: sorted({SOURCE_NAMES.get(x, x) for x in s}))
     ranked = active.assign(_nosal=active["salary_from"].isna(), _prio=active["source"].map(SOURCE_PRIORITY).fillna(9))
@@ -138,7 +142,7 @@ def head(title: str, description: str, path: str, prefix: str) -> str:
 
 def foot(prefix: str, latest: pd.Timestamp, script: str = "") -> str:
     return f"""<footer class="foot">
-  <p>Son yenilənmə: {az_date(latest)}. Data hər səhər hellojob.az, busy.az və jobsearch.az-dan yığılır.
+  <p>Son yenilənmə: {az_date(latest)}. Data hər səhər hellojob.az, busy.az, jobsearch.az və smartjob.az-dan yığılır.
   Bacarıqlar elan mətnindən açar sözlərlə tapılır, nəticələr təxminidir.
   Yeni vakansiyalar <a href="{TELEGRAM}" target="_blank" rel="noopener">Telegram kanalında</a>, kod
   <a href="{GITHUB}" target="_blank" rel="noopener">GitHub-da</a>. Hazırladı: Yusif Rustamli.</p>
@@ -191,7 +195,7 @@ def directory(active: pd.DataFrame, prefix: str) -> str:
 def landing_page(active: pd.DataFrame, latest: pd.Timestamp, data: dict) -> str:
     title = f"Azərbaycanda IT vakansiyaları və bacarıq tələbi — {len(active)} aktiv vakansiya | AZ IT Jobs"
     description = (f"Bakıda bu gün {len(active)} IT vakansiyası açıqdır. Hansı bacarıqlar tələb olunur, hansı şirkətlər işçi axtarır, "
-                   "maaşlar və junior imkanlar. Hər səhər hellojob.az, busy.az və jobsearch.az-dan yenilənir.")
+                   "maaşlar və junior imkanlar. Hər səhər hellojob.az, busy.az, jobsearch.az və smartjob.az-dan yenilənir.")
     demand = (active[TECH].mean() * 100).sort_values(ascending=False)
     static_skills = "".join(f"<li>{escape(s)} <span>{v:.0f}%</span></li>" for s, v in demand.head(10).items())
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -199,7 +203,7 @@ def landing_page(active: pd.DataFrame, latest: pd.Timestamp, data: dict) -> str:
 <main id="app" class="wrap">
   <section class="hero">
     <h1>Bakıda bu gün <span class="count">{len(active)}</span> IT vakansiyası açıqdır.</h1>
-    <p class="lede">{active['company'].nunique()} şirkətin elanlarını hellojob.az, busy.az və jobsearch.az-dan hər səhər yığırıq, eyni elanın
+    <p class="lede">{active['company'].nunique()} şirkətin elanlarını hellojob.az, busy.az, jobsearch.az və smartjob.az-dan hər səhər yığırıq, eyni elanın
     təkrarlarını birləşdiririk. Bildiyin bacarıqları seç, bazarın sənə nə dediyinə bax.</p>
   </section>
   <section class="ask" id="ask">

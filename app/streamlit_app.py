@@ -120,8 +120,8 @@ def load(version: float) -> pd.DataFrame:
     return df
 
 
-SOURCE_NAMES = {"hellojob": "hellojob.az", "boss": "boss.az", "busy": "busy.az", "jobsearch": "jobsearch.az"}
-SOURCE_PRIORITY = {"hellojob": 0, "busy": 1, "jobsearch": 2, "boss": 3}
+SOURCE_NAMES = {"hellojob": "hellojob.az", "boss": "boss.az", "busy": "busy.az", "jobsearch": "jobsearch.az", "smartjob": "smartjob.az"}
+SOURCE_PRIORITY = {"hellojob": 0, "busy": 1, "jobsearch": 2, "smartjob": 3, "boss": 4}
 
 
 def vacancy_url(row: pd.Series) -> str:
@@ -131,6 +131,8 @@ def vacancy_url(row: pd.Series) -> str:
         return f"https://busy.az/vacancy/{row['id'].removeprefix('busy-')}"
     if row["source"] == "jobsearch":
         return f"https://jobsearch.az/vacancies/{row['id'].removeprefix('jobsearch-')}"
+    if row["source"] == "smartjob":
+        return row["url"]
     return f"https://www.hellojob.az/vakansiya/{row['id']}"
 
 
@@ -248,7 +250,7 @@ if levels:
 st.html(f"""
 <div class="hero">
   <h1>Bakıda bu gün <span class="count">{len(active)}</span> IT vakansiyası açıqdır.</h1>
-  <p>{active['company'].nunique()} şirkətin elanlarını hellojob.az, busy.az və jobsearch.az-dan hər səhər yığırıq, eyni elanın təkrarlarını birləşdiririk və
+  <p>{active['company'].nunique()} şirkətin elanlarını hellojob.az, busy.az, jobsearch.az və smartjob.az-dan hər səhər yığırıq, eyni elanın təkrarlarını birləşdiririk və
      hər elandan bacarıqları çıxarırıq. Bildiyin bacarıqları seç, bazarın sənə nə dediyinə bax.</p>
 </div>
 """)
