@@ -11,5 +11,11 @@
     "downloaded": 0,
     "it_active": 56
   },
-  "history_total": 388
+  "jobsearch": {
+    "date": "2027-01-01",
+    "active_listings": 1873,
+    "downloaded": 1960,
+    "it_active": 111
+  },
+  "history_total": 499
 }
