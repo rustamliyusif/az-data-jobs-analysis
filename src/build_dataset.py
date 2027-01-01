@@ -12,7 +12,7 @@ RAW_DIR = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 HISTORY_PATH = PROCESSED / "vacancies_history.csv"
 SEEN_PATH = PROCESSED / "seen_ids.csv"
-SOURCES = ["hellojob", "boss", "busy"]
+SOURCES = ["hellojob", "busy", "jobsearch"]
 
 
 def latest_date(source: str) -> str | None:
@@ -32,23 +32,22 @@ def relabel(history: pd.DataFrame) -> pd.DataFrame:
     history = history[[is_it_role(t, c) for t, c in zip(history["title"], categories)]].copy()
     history["role_family"] = history["title"].apply(lambda t: first_match(t, ROLE_FAMILIES))
     history["seniority"] = history["title"].apply(lambda t: first_match(t, SENIORITY))
-    history["dup_key"] = [duplicate_key(t, c) for t, c in zip(history["title"], history["company"].fillna(""))]
+    history["dup_key"] = [duplicate_key(t, c) if c else i for t, c, i in zip(history["title"], history["company"].fillna(""), history["id"])]
     return history
 
 
 def quality_report(history: pd.DataFrame, summary: dict, previous: dict) -> None:
     active = history[history.apply(lambda r: summary.get(r["source"], {}).get("date") == r["last_seen"], axis=1)]
     other = active.loc[active["role_family"] == "Other IT", "title"].tolist()
-    warnings = []
+    failed = [s for s in SOURCES if not summary.get(s, {}).get("active_listings")]
+    warnings = [f"{s}: no data collected today" for s in failed]
     for source, stats in summary.items():
         if not isinstance(stats, dict):
             continue
         before = (previous.get(source) or {}).get("active_listings")
-        if stats["active_listings"] == 0:
-            warnings.append(f"{source}: no active listings found")
-        elif before and stats["active_listings"] < before * 0.5:
+        if stats["active_listings"] and before and stats["active_listings"] < before * 0.5:
             warnings.append(f"{source}: active listings dropped from {before} to {stats['active_listings']}")
-    report = {"active_it": int(active["dup_key"].nunique()), "other_it_titles": other, "warnings": warnings,
+    report = {"active_it": int(active["dup_key"].nunique()), "other_it_titles": other, "warnings": warnings, "failed_sources": failed,
               "salary_share": round(float(active["salary_from"].notna().mean()), 3) if len(active) else 0}
     (PROCESSED / "quality.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
     lines = [f"### Data quality", f"- Active IT vacancies (unique): {report['active_it']}",
@@ -74,12 +73,13 @@ def main() -> None:
             print(f"{source}: no data for {date}, skipped")
             continue
         raw, active = load_raw(source, date)
+        listed = raw[raw["id"].isin(active)] if not raw.empty else raw
         if not history.empty:
             mask = (history["source"] == source) & history["id"].isin(active)
             history.loc[mask, "last_seen"] = date
         new_ids = set(raw["id"]) if not raw.empty else set()
-        if not raw.empty:
-            features = build_features(raw).assign(source=source, last_seen=date)
+        if not listed.empty:
+            features = build_features(listed).assign(source=source, last_seen=date)
             if history.empty:
                 features["first_seen"] = date
             else:

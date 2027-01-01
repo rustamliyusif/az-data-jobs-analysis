@@ -13,7 +13,7 @@ import requests
 from cryptography.fernet import Fernet
 
 from features import ROLE_FAMILIES, SKILLS, extract_skills, first_match
-from notify_telegram import DASHBOARD, new_vacancies, salary_text, vacancy_url
+from notify_telegram import DASHBOARD, company_text, new_vacancies, salary_text, vacancy_url
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE_PATH = ROOT / "data" / "bot_state.enc"
@@ -32,7 +32,7 @@ LEVELS = [
 
 HELP = (
     "👋 <b>AZ IT Jobs botu</b>\n\n"
-    "Hər səhər hellojob.az, busy.az və boss.az-da çıxan yeni IT vakansiyalarından "
+    "Hər səhər hellojob.az, busy.az və jobsearch.az-da çıxan yeni IT vakansiyalarından "
     "yalnız sənin bacarıqlarına uyğun olanları göndərirəm.\n\n"
     "<b>Bacarıqlarını yaz:</b>\n"
     "<code>/skills SQL, Python, Power BI, English</code>\n\n"
@@ -221,7 +221,7 @@ def digest(bot: Bot, state: dict) -> None:
         if matches.empty:
             continue
         day_text = pd.Timestamp(day).strftime("%d.%m.%Y")
-        lines = [f"• <a href=\"{vacancy_url(r)}\">{escape(r['title'])}</a> — {escape(str(r['company']))}"
+        lines = [f"• <a href=\"{vacancy_url(r)}\">{escape(r['title'])}</a>{company_text(r)}"
                  f"{salary_text(r)} · {r['score'] * 100:.0f}% uyğun" for _, r in matches.head(MAX_DIGEST).iterrows()]
         more = f"\n…və daha {len(matches) - MAX_DIGEST} vakansiya." if len(matches) > MAX_DIGEST else ""
         text = (f"🎯 <b>Sənə uyğun yeni vakansiyalar — {day_text}</b> ({len(matches)})\n\n" + "\n".join(lines) + more +
