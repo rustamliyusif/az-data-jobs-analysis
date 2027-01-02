@@ -1,20 +1,15 @@
 {
-  "active_it": 261,
+  "active_it": 233,
   "other_it_titles": [
-    "Kateqoriya üzrə menecer (İT sahəsi üzrə)",
-    "Avtomatlaşdırılmış əməliyyat sisteminin dəstəklənməsi üzrə mütəxəssis",
     "Mehsul sahibi – Cards Squad",
     "Sənaye Proseslərinin Rəqəmsallaşdırılması üzrə Mütəxəssis",
     "İT Administrator",
     "Məlumatların keyfiyyətinin təmin edilməsi üzrə mütəxəssis (Data Steward)",
-    "Hava Limanlarının İdarəolunması Baş İdarəsi / Keyfiyyətə nəzarət üzrə mütəxəssis",
     "Tech Lead - Future Lab",
     "Penetration Testing Specialist",
-    "Elektrovoz maşinist köməkçisi (Bakı)",
     "Məlumat Meneceri",
     "Rəqəmsal Mühəndislik departamentinin Keyfiyyətin Təminatı Ekspert Mərkəzinin Mütəxəssisi",
     "Mobil Cihazların Servis Xidmətləri üzrə Nəzarətçi",
-    "Civil Quality Engineer",
     "Data təhlili şöbəsinin müdiri",
     "IT Auditor / Leading IT Auditor",
     "Keyfiyyətin Təminatı Ekspert Mərkəzinin Baş Mütəxəssisi",
@@ -23,9 +18,6 @@
     "Data metodikası üzrə ekspert",
     "Əməliyyat texnologiyası üzrə menecer",
     "İT menecer",
-    "Kiçik və Orta Sahibkarlıq Bankçılığı departamentinin KOS Bakı Filialları üzrə Satış və Əməliyyatlar/ Mərkəzi şöbəsinin Nağd Əməliyyatlar qrupunun Xəzinədarı",
-    "Mobil operatorda müştəri xidmətləri təmsiliçisi",
-    "Менеджер по продажам в IT",
     "Aktuar mütəxəssis",
     "Məlumatların keyfiyyətinin təmin edilməsi üzrə mütəxəssis (Data Steward)",
     "İT Administrator",
@@ -38,7 +30,6 @@
     "Data İdarəetməsi şöbəsinin rəhbəri",
     "Mobil Cihazların Servis Xidmətləri üzrə Nəzarətçi",
     "Qrafik Dizayner / İT Assistenti",
-    "IT Tender & Sales Documentation Coordinator",
     "Maliyyə üzrə Biznes Tərəfdaşlığı Şöbəsinin Data Anatlitiki",
     "IT Service Intern",
     "Head of IT",
@@ -49,5 +40,5 @@
   ],
   "warnings": [],
   "failed_sources": [],
-  "salary_share": 0.076
+  "salary_share": 0.071
 }

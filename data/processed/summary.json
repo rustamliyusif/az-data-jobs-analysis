@@ -1,27 +1,27 @@
 {
   "hellojob": {
-    "date": "2027-01-01",
-    "active_listings": 529,
-    "downloaded": 3,
-    "it_active": 91
+    "date": "2027-01-02",
+    "active_listings": 505,
+    "downloaded": 1,
+    "it_active": 79
   },
   "busy": {
-    "date": "2027-01-01",
-    "active_listings": 1001,
+    "date": "2027-01-02",
+    "active_listings": 923,
     "downloaded": 0,
-    "it_active": 56
+    "it_active": 47
   },
   "jobsearch": {
-    "date": "2027-01-01",
-    "active_listings": 1873,
-    "downloaded": 1960,
-    "it_active": 110
+    "date": "2027-01-02",
+    "active_listings": 1874,
+    "downloaded": 1,
+    "it_active": 104
   },
   "smartjob": {
-    "date": "2027-01-01",
-    "active_listings": 726,
-    "downloaded": 726,
-    "it_active": 74
+    "date": "2027-01-02",
+    "active_listings": 687,
+    "downloaded": 0,
+    "it_active": 66
   },
-  "history_total": 572
+  "history_total": 546
 }
